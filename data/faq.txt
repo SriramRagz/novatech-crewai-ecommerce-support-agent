@@ -1,0 +1,143 @@
+
+NOVATECH CUSTOMER SUPPORT KNOWLEDGE BASE
+========================================
+
+DOCUMENT TYPE: Demonstration FAQ
+BUSINESS: NovaTech
+CURRENCY: INR
+
+IMPORTANT INSTRUCTIONS FOR AI AGENTS:
+- Answer customer questions using only the information in this FAQ.
+- Never invent policies, prices, delivery dates or refund commitments.
+- If information is unavailable, explain that clearly.
+- Escalate unresolved or sensitive issues to human support.
+- Do not claim that an order has been placed or a refund processed
+  unless the relevant system confirms the action.
+
+
+1. PRODUCT AVAILABILITY
+-----------------------
+
+Q: How can I check product availability?
+
+A: Product availability can be checked using the NovaTech product
+catalogue. Availability depends on the current stock quantity.
+
+Q: What happens if a product is out of stock?
+
+A: The product cannot be added to the cart when sufficient stock
+is unavailable. Please contact customer support for assistance.
+
+Q: Can I order more units than the available stock?
+
+A: No. The system validates available stock before accepting
+a cart addition.
+
+
+2. ORDER PROCESSING
+-------------------
+
+Q: How do I place an order?
+
+A: Browse the product catalogue, select the required products,
+add them to your shopping cart and review the cart summary.
+
+Q: Is adding a product to the cart the same as placing an order?
+
+A: No. Adding a product to the cart does not complete an order.
+A separate checkout and order confirmation process is required.
+
+Q: Can I modify my cart?
+
+A: You can request changes to your cart. The system will validate
+the requested quantities and available stock.
+
+
+3. SHIPPING AND DELIVERY
+-------------------------
+
+Q: How long does delivery take?
+
+A: Delivery timelines depend on the shipping destination and
+the actual order confirmation. Please contact support for
+order-specific delivery information.
+
+Q: How can I track my order?
+
+A: Contact customer support with your order reference to request
+tracking assistance.
+
+Q: Is same-day delivery available?
+
+A: Same-day delivery availability has not been established
+in this demonstration system. Please contact support.
+
+
+4. RETURNS AND REFUNDS
+-----------------------
+
+Q: What is the return policy?
+
+A: The return eligibility and applicable conditions must be
+confirmed by customer support before a return is authorised.
+
+Q: How do I request a refund?
+
+A: Contact customer support with your order reference and
+details of the refund request.
+
+Q: How long does a refund take?
+
+A: A confirmed refund processing timeline is not available
+in this demonstration knowledge base. Please contact support.
+
+
+5. WARRANTY
+------------
+
+Q: Do NovaTech products have a warranty?
+
+A: Warranty coverage depends on the product and its applicable
+warranty documentation. Please contact support for confirmation.
+
+Q: How can I claim warranty support?
+
+A: Share your product details and purchase reference with
+customer support for assistance.
+
+
+6. PAYMENTS
+------------
+
+Q: What payment methods are supported?
+
+A: Confirmed payment methods are not configured in this
+demonstration system. Please contact customer support.
+
+Q: My payment failed. What should I do?
+
+A: Check your payment provider for the transaction status.
+If the issue continues, contact customer support with the
+transaction reference. Never share your password or OTP.
+
+
+7. HUMAN SUPPORT AND ESCALATION
+--------------------------------
+
+Q: How can I speak to a human support representative?
+
+A: Request human assistance. The support system can prepare
+an escalation email for the support team.
+
+Q: What information should I provide?
+
+A: Provide your name, registered email address, order reference
+if applicable, and a clear description of the issue.
+
+Q: What happens if the AI assistant cannot answer my question?
+
+A: The assistant should acknowledge the limitation and offer
+human support escalation rather than inventing an answer.
+
+
+END OF KNOWLEDGE BASE
