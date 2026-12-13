@@ -1,274 +1,127 @@
-# NovaTech — CrewAI Ecommerce Customer Support Agent
+# NovaTech - CrewAI Ecommerce Customer Support Agent
 
-## 1. Project Overview
+A multi-agent customer support application for a sample online store. A manager agent coordinates three specialists that search products, manage a cart, answer FAQs from an approved file and escalate unresolved issues to a human by email.
 
-NovaTech is an AI-powered ecommerce customer support application built using CrewAI, FastAPI, Streamlit and Python.
+## At a glance
 
-The application uses a multi-agent architecture to help customers discover products, check product details, manage shopping carts, retrieve FAQ information and escalate unresolved issues to human support through Gmail SMTP.
+| | |
+|---|---|
+| **Problem** | Support teams spend time on repeat questions (product details, stock, cart help, policies) before real problems reach a person. |
+| **Approach** | A hierarchical CrewAI crew: a manager delegates to an order specialist, a support specialist and an escalation specialist, each with its own tools. |
+| **Stack** | Python, CrewAI, OpenAI `gpt-4o-mini`, FastAPI, Streamlit, OpenPyXL, Gmail SMTP, Pydantic, Pytest |
+| **Data** | Sample product catalogue and cart in Excel workbooks, plus an approved `faq.txt` |
+| **Status** | Working demo with automated tests for the tool layer |
 
-The project demonstrates how multiple specialised AI agents can collaborate to handle ecommerce customer support workflows.
-
-## 2. Key Features
-
-- **Product Discovery:** Search the product catalogue by product name, category or description.
-- **Product Details:** Retrieve product descriptions, prices and available stock.
-- **Shopping Cart:** Add products after explicit customer confirmation.
-- **Stock Validation:** Validate requested quantities against available inventory.
-- **Quantity Consolidation:** Combine repeated additions of the same product.
-- **Cart Summary:** Display cart quantities and calculated totals.
-- **FAQ Support:** Retrieve answers from the approved project FAQ file.
-- **Human Escalation:** Send unresolved customer issues to the configured support email using Gmail SMTP.
-- **API Integration:** Process customer requests through FastAPI.
-- **Web Interface:** Interact with the application through Streamlit.
-
-## 3. Multi-Agent Architecture
-
-NovaTech uses four specialised CrewAI agents.
-
-### 1. Manager / Orchestrator Agent
-- Understands customer requests.
-- Coordinates the specialist agents.
-- Delegates work to the appropriate agent.
-- Prepares the final customer response.
-
-### 2. Order Agent
-- Searches the product catalogue.
-- Retrieves product information.
-- Checks available stock.
-- Manages confirmed cart additions.
-- Retrieves cart summaries.
-
-### 3. Customer Support Agent
-- Handles customer questions.
-- Searches the approved FAQ.
-- Provides information about supported ecommerce topics.
-- Avoids inventing unsupported policies.
-
-### 4. Escalation Agent
-- Handles unresolved customer issues requiring human assistance.
-- Prepares an escalation summary.
-- Uses the Gmail SMTP tool to notify the configured support recipient.
-- Reports email success or failure based on the tool result.
-
-## 4. Application Architecture
+## How it works
 
 ```mermaid
 flowchart TD
-    A[Customer] --> B[Streamlit Frontend]
-    B --> C[FastAPI Backend]
-    C --> D[CrewAI Manager]
-    D --> E[Order Agent]
-    D --> F[Customer Support Agent]
-    D --> G[Escalation Agent]
-    E --> H[Excel Product Catalogue and Cart]
-    F --> I[FAQ Knowledge File]
-    G --> J[Gmail SMTP]
-    H --> K[Customer Response]
-    I --> K
-    J --> K
-    K --> B
+    C[Customer] --> UI[Streamlit app]
+    UI --> API[FastAPI backend]
+    API --> M[Manager agent<br/>hierarchical process]
+    M --> O[Order agent]
+    M --> S[Customer support agent]
+    M --> E[Escalation agent]
+    O --> X[(products.xlsx / cart.xlsx)]
+    S --> F[(faq.txt)]
+    E --> G[Gmail SMTP]
+    X --> R[Response to customer]
+    F --> R
+    G --> R
+    R --> UI
 ```
 
-## 5. Technology Stack
+### The agents
 
-| Technology | Purpose |
-|---|---|
-| Python | Core programming language |
-| CrewAI | Multi-agent orchestration |
-| OpenAI | Language model |
-| FastAPI | Backend API |
-| Streamlit | Frontend interface |
-| OpenPyXL | Excel data operations |
-| Gmail SMTP | Email escalation |
-| Pydantic | Data validation |
-| Pytest | Automated testing |
-| Git and GitHub | Version control |
+| Agent | Responsibility | Tools |
+|---|---|---|
+| Manager | Understands the request, delegates and writes the final reply | Delegation |
+| Order specialist | Product search and details, stock checks, cart additions and summaries | `search_products`, `get_product_details`, `add_to_cart`, `get_cart_summary` |
+| Support specialist | Answers questions from the approved FAQ without inventing policies | `search_faq` |
+| Escalation specialist | Summarises an unresolved issue and notifies a human | `send_escalation_email` |
 
-## 6. Project Structure
+## Guardrails built into the design
 
-```text
-CrewAI_Ecommerce_Support_Agent/
-│
-├── app.py
-├── api.py
-├── agents.py
-├── tasks.py
-├── crew.py
-├── tools.py
-├── email_service.py
-│
-├── data/
-│   ├── create_data.py
-│   ├── products.xlsx
-│   ├── cart.xlsx
-│   └── faq.txt
-│
-├── tests/
-│   └── test_tools.py
-│
-├── screenshots/
-│
-├── .env
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
+- **Explicit confirmation before changing a cart.** `add_to_cart` refuses to run unless `customer_confirmed` is true, and a test checks this.
+- **Stock validation.** Requested quantities are checked against available inventory, and repeated additions of one product are merged.
+- **FAQ-only policy answers.** The support agent answers from `data/faq.txt` and is told not to invent policies.
+- **Honest escalation status.** The escalation agent must not claim an email was sent unless the email service returns success.
+- **Secrets stay local.** API keys and the Gmail App Password live in `.env`, which is excluded from Git. Only `.env.example` is committed.
 
-## 7. Installation and Setup
+## Quick start
 
-### Prerequisites
-
-- Python 3.13
-- VS Code or another Python IDE
-- OpenAI API key
-- Gmail account with 2-Step Verification enabled
-- Gmail App Password
-
-### Step 1: Clone the repository
+Prerequisites: Python 3.13, an OpenAI API key, and (for escalation) a Gmail account with 2-Step Verification and an App Password.
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd CrewAI_Ecommerce_Support_Agent
-```
-
-### Step 2: Create a virtual environment
-
-```bash
+git clone https://github.com/SriramRagz/novatech-crewai-ecommerce-support-agent.git
+cd novatech-crewai-ecommerce-support-agent
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-### Step 3: Install dependencies
-
-```bash
 python -m pip install -r requirements.txt
+cp .env.example .env
 ```
 
-### Step 4: Configure environment variables
-
-Create a `.env` file using `.env.example` as a reference.
-
-Configure:
+Edit `.env`:
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
 OPENAI_MODEL=openai/gpt-4o-mini
-
 GMAIL_USER=your_gmail_address
 GMAIL_APP_PASSWORD=your_gmail_app_password
 SUPPORT_ESCALATION_EMAIL=your_support_email
 ```
 
-Never commit your actual `.env` file or credentials to GitHub.
-
-### Step 5: Initialise application data
-
-If you need to recreate the sample data, run:
+Optional: recreate the sample data (this replaces the sample workbooks).
 
 ```bash
 python data/create_data.py
 ```
 
-Note: Reinitialising data may replace existing sample workbook contents.
-
-## 8. Running the Application
-
-### Start FastAPI
-
-Open the first terminal:
+Run the backend (terminal 1) and the interface (terminal 2, same virtual environment):
 
 ```bash
-source .venv/bin/activate
 uvicorn api:app --reload
-```
-
-API address:
-
-```text
-http://127.0.0.1:8000
-```
-
-Swagger API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### Start Streamlit
-
-Open a second terminal:
-
-```bash
-source .venv/bin/activate
 streamlit run app.py
 ```
 
-Open the local Streamlit URL displayed in the terminal, normally:
+API docs: http://127.0.0.1:8000/docs | App: http://localhost:8501
 
-```text
-http://localhost:8501
-```
-
-Keep both servers running while using the application.
-
-## 9. Gmail SMTP Escalation
-
-NovaTech uses Python's built-in SMTP functionality to send escalation notifications.
-
-The email service:
-- Connects to Gmail using SMTP over SSL.
-- Authenticates using the Gmail App Password.
-- Sends an escalation notification to the configured support recipient.
-- Returns a success or failure result.
-
-The Escalation Agent must not claim that an email was sent unless the email service confirms success.
-
-## 10. Testing
-
-Run the automated tests:
+## Testing
 
 ```bash
 python -m pytest -v
 ```
 
-### Verified Test Results
+Seven tests cover the tool layer: product search, product details, confirmation required, stock validation, repeated additions, cart totals and FAQ retrieval. Latest recorded result: 7 passed.
 
-| Test Case | Result |
-|---|---|
-| Product search | PASSED |
-| Product details | PASSED |
-| Customer confirmation required | PASSED |
-| Stock validation | PASSED |
-| Repeated product additions | PASSED |
-| Cart total calculation | PASSED |
-| FAQ retrieval | PASSED |
+The tests reset the sample cart workbook, so back up `data/cart.xlsx` first if it holds anything you want to keep.
 
-**Latest verified result: 7 passed in 0.73 seconds.**
+## Repository contents
 
-Note: The current test fixture resets the cart workbook during testing. Back up important cart data before running the tests.
+```text
+.
+├── app.py              # Streamlit interface
+├── api.py              # FastAPI endpoints
+├── agents.py           # the four agents and their tools
+├── tasks.py            # task definitions
+├── crew.py             # hierarchical crew assembly
+├── tools.py            # catalogue, cart and FAQ tools
+├── email_service.py    # Gmail SMTP escalation
+├── data/               # sample workbooks, FAQ, data generator
+├── tests/test_tools.py
+└── requirements.txt
+```
 
-## 11. Security Practices
+## Design notes and known limits
 
-- Store API keys and Gmail App Passwords in `.env`.
-- Keep `.env` excluded from Git.
-- Use `.env.example` with placeholders only.
-- Never expose credentials in screenshots or GitHub.
-- Keep the virtual environment outside version control.
+- **Tests cover tools, not agent behaviour.** Routing decisions made by the language model are not covered by automated tests. A set of scripted customer conversations with expected outcomes would close that gap.
+- **Excel is a demo data store.** It is not designed for concurrent users or production traffic. A database is the next step for real use.
+- **Sample data only.** Products, stock and FAQ content are fictional.
+- **Escalation depends on the Gmail App Password configuration.** If sending fails, the agent reports the failure.
 
-## 12. Project Outcome
+## Roadmap
 
-NovaTech demonstrates a practical multi-agent ecommerce customer support workflow.
-
-It brings together product discovery, shopping cart operations, FAQ-based support, backend API integration and human escalation through email.
-
-The project illustrates how specialised AI agents can collaborate to support real-world business workflows.
-
----
-
-**Project:** NovaTech — CrewAI Ecommerce Customer Support Agent
-**Framework:** CrewAI
-**Backend:** FastAPI
-**Frontend:** Streamlit
-**Email Integration:** Gmail SMTP
-**Testing:** Pytest
+1. Add scripted end-to-end conversations and report pass rates, token cost and latency per conversation.
+2. Move products and carts to a database and add customer authentication.
+3. Add order status and returns tools.
+4. Compare this CrewAI build with the AutoGen version in [ecommerce-support-agent-autogen](https://github.com/SriramRagz/ecommerce-support-agent-autogen) on the same test conversations.
